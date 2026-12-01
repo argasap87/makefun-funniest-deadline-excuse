@@ -9,4 +9,7 @@ const EXCUSE =
   "I finished it, then my phone autocorrected the whole thing into a recipe for banana bread.";
 
 mkdirSync("/output", { recursive: true });
+if (EXCUSE.length < 1 || EXCUSE.length > 120 || !EXCUSE.trim()) {
+  throw new Error(`entry line must be 1-120 chars, got ${EXCUSE.length}`);
+}
 writeFileSync("/output/entry.txt", EXCUSE + "\n", "utf8");
